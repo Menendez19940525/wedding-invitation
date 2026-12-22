@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>婚礼邀请函 · 陈刘炜 & 付太木子 · 2027.03.13</title>
+<!--
+  ===================== 文本可编辑模式 =====================
+  打开页面后点右上角「编辑文字」，请帖上所有文字（标题、英文、抒情文案、
+  邀约、姓名、日期时间地点、扫码提示）都会变成可直接点选修改的编辑框；
+  改动自动存到本机浏览器，刷新不丢；改完点「完成编辑」即恢复成品观感。
+  工具条另有：上传二维码 / 保存为 HTML / 恢复默认。
+
+  若仍想直接改源码，字段速查：
+  1) 时间（具体几分待定）：class="tbd" 的 ＿＿:＿＿
+  2) 姓名：「新郎」「新娘」
+  3) 日期/地点：「2027年3月13日」「上海市虹桥迎宾馆」
+  4) 二维码：class="qr" 空 div（也可用工具条「上传二维码」）
+  5) 抒情文案三行：class="verse"
+  6) 主视觉照片：photo.png（同目录，已去掉右下角平台水印与底部「并肩」二字）
+  7) 背景色取自原请帖 #E9DFD4，未改动
+  8) 导出图片：用 ?clean=1 打开可隐藏工具条与外围底色，便于整页截图
+  9) 字体（系统字体栈，不嵌入字体文件）：正文 华文楷体 STKaiti，大标题 华文行楷 STXingkai，
+     英文 Calisto MT。换字体只需改 :root 里的 --serif / --display / --latin 三个变量；
+     对方电脑若无华文字体会自动回退到宋体，版式不变。
+  ==========================================================
+-->
+<style>
+  :root{
+    --paper:#E9DFD4;          /* 原请帖背景色，保持不变 */
+    --ink:#3B3630;            /* 正文墨色 */
+    --ink-soft:#5B5249;       /* 次级文字 */
+    --red:#C14A38;            /* 朱红点缀（原请帖红环/囍章同族） */
+    --hair:rgba(90,78,66,.42);/* 细线 */
+    --serif:"STKaiti","KaiTi","Kaiti SC","STSong","Songti SC","SimSun",serif;   /* 华文楷体：温润书写感 */
+    --display:"STXingkai","STKaiti","KaiTi",cursive;                          /* 华文行楷：仅用于大标题 */
+    --latin:"Calisto MT","Georgia","Times New Roman",serif;                    /* 优雅衬线，替代 Times */
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:#D9D2C8;
+    font-family:var(--serif);
+    color:var(--ink);
+    display:flex;justify-content:center;align-items:flex-start;
+    padding:76px 0 40px;
+    -webkit-font-smoothing:antialiased;
+  }
+  .stage{position:relative}
+  .invite{
+    position:relative;
+    width:742px;height:1920px;
+    background-color:var(--paper);
+    /* 极淡纸纹，与原请帖做旧质感一致 */
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='3' stitchTiles='stitch'/></filter><rect width='220' height='220' filter='url(%23n)' opacity='0.024'/></svg>");
+    box-shadow:0 6px 40px rgba(60,48,36,.22);
+    transform-origin:top center;
+    overflow:hidden;
+  }
+  .row{position:absolute;left:0;width:100%;text-align:center;}
+
+  /* 主视觉照片：无字裁切版，保留上方纸纹留白 + 双人肖像（已抹去原图底部「并肩」二字）
+     四边极窄羽化，让照片纸纹与请帖纸底无接缝（人像在羽化区之外） */
+  .photo{
+    position:absolute;top:56px;left:104px;width:534px;height:auto;display:block;
+    -webkit-mask-image:
+      linear-gradient(to bottom, transparent 0, #000 3%, #000 96%, transparent 100%),
+      linear-gradient(to right,  transparent 0, #000 4%, #000 96%, transparent 100%);
+    -webkit-mask-composite: source-in;
+    mask-image:
+      linear-gradient(to bottom, transparent 0, #000 3%, #000 96%, transparent 100%),
+      linear-gradient(to right,  transparent 0, #000 4%, #000 96%, transparent 100%);
+    mask-composite: intersect;
+  }
+
+  .together{top:838px;font-family:var(--latin);font-style:italic;font-size:16px;letter-spacing:.16em;color:var(--ink-soft);}
+  .title{top:880px;font-family:var(--display);font-size:50px;font-weight:400;letter-spacing:.18em;text-indent:.18em;line-height:1.25;}
+  .subtitle{top:952px;font-family:var(--latin);font-size:14px;letter-spacing:.42em;text-indent:.42em;color:var(--ink-soft);}
+
+  .verse{top:1020px;font-size:20px;line-height:2.18;letter-spacing:.10em;text-indent:.10em;color:var(--ink);}
+  .verse > span{display:block;}
+
+  .invite-line{top:1206px;font-size:23px;font-weight:400;line-height:1.95;letter-spacing:.14em;text-indent:.14em;}
+
+  .names{top:1350px;font-size:25px;letter-spacing:.10em;text-indent:.10em;}
+  .names .x{color:var(--ink-soft);padding:0 .32em;font-family:var(--latin);}
+
+  .info{top:1438px;font-size:19px;line-height:2.05;letter-spacing:.08em;text-indent:.08em;}
+  .info > span{display:block;}
+  .info .place{margin-top:2px;}
+  .tbd{color:#9A8B7B;letter-spacing:.02em;display:inline;}
+
+  .scan{top:1612px;font-size:17px;letter-spacing:.10em;text-indent:.10em;color:var(--ink-soft);}
+
+  /* 二维码位：按要求留空，后续把 <img> 放进这个 div 即可 */
+  .qr{
+    position:absolute;top:1656px;left:329px;
+    width:84px;height:84px;
+    border:1px dashed rgba(120,102,84,.38);
+    border-radius:5px;
+    background:transparent;
+    overflow:hidden;
+  }
+  .qr img{width:100%;height:100%;object-fit:contain;display:block;}
+
+  .rule{
+    position:absolute;top:1820px;left:148px;width:446px;height:1px;
+    background:var(--hair);
+  }
+  .heart{
+    position:absolute;top:1813px;left:50%;transform:translateX(-50%);
+    width:15px;height:15px;
+    background:var(--paper);   /* 用纸色压断细线，与原请帖一致 */
+    display:flex;align-items:center;justify-content:center;
+  }
+  .heart svg{width:13px;height:13px;display:block;}
+
+  /* ===== 文本可编辑模式 ===== */
+  .toolbar{
+    position:fixed;top:16px;right:16px;z-index:99;
+    display:flex;gap:8px;align-items:center;
+    font-family:var(--serif);font-size:13px;
+    background:rgba(255,253,249,.95);
+    border:1px solid rgba(90,78,66,.22);border-radius:8px;
+    padding:8px 10px;box-shadow:0 4px 18px rgba(60,48,36,.16);
+  }
+  .toolbar button{
+    font-family:inherit;font-size:13px;color:var(--ink);
+    background:#fff;border:1px solid rgba(90,78,66,.28);
+    border-radius:5px;padding:6px 11px;cursor:pointer;white-space:nowrap;
+  }
+  .toolbar button:hover{background:#F2EDE4;border-color:var(--red);}
+  .toolbar button.primary{background:var(--red);color:#fff;border-color:var(--red);}
+  .toolbar .sep{width:1px;height:20px;background:rgba(90,78,66,.2);}
+  .hint{
+    position:fixed;top:66px;right:16px;z-index:99;max-width:370px;
+    display:none;font-family:var(--serif);font-size:12px;color:#fff;line-height:1.6;
+    background:rgba(59,54,48,.9);border-radius:6px;padding:7px 12px;letter-spacing:.03em;
+  }
+  body.editing .hint{display:block;}
+  /* 编辑态：整行淡底提示可编辑；鼠标移入/聚焦才出现虚线框，避免满屏横线 */
+  body.editing .invite [contenteditable="true"]{
+    background:rgba(193,74,56,.035);cursor:text;border-radius:2px;
+  }
+  body.editing .invite [contenteditable="true"]:hover,
+  body.editing .invite [contenteditable="true"]:focus{
+    outline:1px dashed rgba(193,74,56,.75);outline-offset:4px;
+    background:rgba(193,74,56,.06);
+  }
+  body.editing .invite [contenteditable="true"]:focus{outline:2px solid var(--red);}
+  /* clean 模式供导出图片使用：去掉外围底色、阴影与工具条 */
+  body.clean{background:transparent;padding:0;}
+  body.clean .toolbar,body.clean .hint{display:none !important;}
+  body.clean .invite{box-shadow:none;transform:none !important;}
+  body.clean .stage{width:742px;height:1920px;}
+  /* 访客态：宾客打开链接只见请帖；作者用 ?edit=1 进入编辑 */
+  body.guest .toolbar,body.guest .hint{display:none !important;}
+
+  @media print{
+    body{background:#fff;padding:0;}
+    body .toolbar,body .hint{display:none !important;}
+    .invite{box-shadow:none;transform:none !important;}
+    @page{size:742px 1920px;margin:0;}
+  }
+</style>
+</head>
+<body>
+
+<!-- 编辑工具条：平时保持成品观感，点「编辑文字」后请帖上所有文字可直接点改 -->
+<div class="toolbar" id="toolbar">
+  <button type="button" id="btnEdit" class="primary">编辑文字</button>
+  <button type="button" id="btnQr">上传二维码</button>
+  <span class="sep"></span>
+  <button type="button" id="btnSave">保存为 HTML</button>
+  <button type="button" id="btnReset">恢复默认</button>
+  <input type="file" id="fileQr" accept="image/*" hidden>
+</div>
+<div class="hint" id="hint">编辑模式：点文字直接改 · 自动保存到本机 · 改完点「完成编辑」</div>
+
+<div class="stage">
+  <div class="invite" id="invite">
+
+    <img class="photo" src="photo.png" alt="水彩双人肖像">
+
+    <div class="row together">Together &amp; Forever</div>
+    <div class="row title">婚礼邀请函</div>
+    <div class="row subtitle">WEDDING INVITATION</div>
+
+    <div class="row verse">
+      <span>时光将不同章节里的相遇 写进我们的生命之中</span>
+      <span>愿重要的你 在那一天</span>
+      <span>与我们一同抵达爱的这一页</span>
+    </div>
+
+    <div class="row invite-line">诚邀您出席<br>我们的婚礼</div>
+
+    <div class="row names">新郎 陈刘炜<span class="x">×</span>新娘 付太木子</div>
+
+    <div class="row info">
+      <span>2027年3月13日　星期六　<span class="tbd">＿＿:＿＿</span></span>
+      <span class="place">上海市虹桥迎宾馆</span>
+    </div>
+
+    <div class="row scan">请扫描下方二维码 填报您的出席信息</div>
+
+    <!-- 二维码位（按要求留空）：替换时把下一行改成 <div class="qr"><img src="二维码.png" alt=""></div> -->
+    <div class="qr"></div>
+
+    <div class="rule"></div>
+    <div class="heart">
+      <svg viewBox="0 0 12 12" aria-hidden="true">
+        <path fill="#C14A38" d="M6 10.4 L5.2 9.6 C2.4 7.1 0.7 5.6 0.7 3.6 C0.7 2.2 1.8 1.1 3.2 1.1 C4.2 1.1 5.2 1.6 6 2.5 C6.8 1.6 7.8 1.1 8.8 1.1 C10.2 1.1 11.3 2.2 11.3 3.6 C11.3 5.6 9.6 7.1 6.8 9.6 Z"/>
+      </svg>
+    </div>
+
+  </div>
+</div>
+
+<script>
+(function(){
+  var KEY = 'wedding-invite-20270313-v1';
+  var rows = [].slice.call(document.querySelectorAll('.invite .row'));
+  var defaults = rows.map(function(r){ return r.innerHTML; });
+  var clean = /[?&]clean=1/.test(location.search);
+  var editing = false;
+  var store = {
+    get: function(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } },
+    set: function(k,v){ try{ localStorage.setItem(k,v); }catch(e){} },
+    del: function(k){ try{ localStorage.removeItem(k); }catch(e){} }
+  };
+
+  // clean 模式：仅用于导出图片，隐藏工具条、去掉外围底色
+  if(clean) document.body.classList.add('clean');
+  if(!clean && !/[?&]edit=1/.test(location.search)) document.body.classList.add('guest');
+
+  // 恢复上次编辑的文案与二维码
+  var saved = store.get(KEY);
+  if(saved){
+    try{
+      var arr = JSON.parse(saved);
+      if(arr && arr.length === rows.length) rows.forEach(function(r,i){ r.innerHTML = arr[i]; });
+    }catch(e){}
+  }
+  var qrSaved = store.get(KEY + '-qr');
+  if(qrSaved){
+    document.querySelector('.qr').innerHTML = '<img src="' + qrSaved + '" alt="二维码">';
+  }
+
+  function persist(){
+    store.set(KEY, JSON.stringify(rows.map(function(r){ return r.innerHTML; })));
+  }
+  function setEdit(on){
+    editing = on;
+    document.body.classList.toggle('editing', on);
+    rows.forEach(function(r){
+      if(on) r.setAttribute('contenteditable','true');
+      else r.removeAttribute('contenteditable');
+    });
+    var b = document.getElementById('btnEdit');
+    b.textContent = on ? '完成编辑' : '编辑文字';
+    b.classList.toggle('primary', !on);
+  }
+  document.getElementById('btnEdit').addEventListener('click', function(){ setEdit(!editing); });
+  rows.forEach(function(r){ r.addEventListener('input', persist); });
+  // 也可用 婚礼请帖.html?edit=1 直接以编辑模式打开，?clean=1 则为导出图片模式
+  if(!clean && /[?&]edit=1/.test(location.search)) setEdit(true);
+
+  // 二维码：点按钮选本地图片，嵌入并自动保存
+  var fq = document.getElementById('fileQr');
+  document.getElementById('btnQr').addEventListener('click', function(){ fq.click(); });
+  fq.addEventListener('change', function(){
+    var f = fq.files && fq.files[0]; if(!f) return;
+    var rd = new FileReader();
+    rd.onload = function(){
+      document.querySelector('.qr').innerHTML = '<img src="' + rd.result + '" alt="二维码">';
+      store.set(KEY + '-qr', rd.result);
+    };
+    rd.readAsDataURL(f);
+  });
+
+  // 恢复默认文案
+  document.getElementById('btnReset').addEventListener('click', function(){
+    if(!window.confirm('恢复为初始文案？已修改的文字与二维码会被清除。')) return;
+    rows.forEach(function(r,i){ r.innerHTML = defaults[i]; });
+    document.querySelector('.qr').innerHTML = '';
+    store.del(KEY); store.del(KEY + '-qr');
+    setEdit(false);
+  });
+
+  // 把当前文案 + 二维码打包成一份独立 HTML 下载
+  document.getElementById('btnSave').addEventListener('click', function(){
+    setEdit(false);
+    var clone = document.documentElement.cloneNode(true);
+    var b = clone.querySelector('body');
+    b.classList.remove('editing','clean');
+    [].forEach.call(clone.querySelectorAll('[contenteditable]'), function(el){ el.removeAttribute('contenteditable'); });
+    var html = '<!DOCTYPE html>\n' + clone.outerHTML;
+    var url = URL.createObjectURL(new Blob([html], {type:'text/html;charset=utf-8'}));
+    var a = document.createElement('a');
+    a.href = url; a.download = '婚礼请帖_我的版本.html';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 3000);
+  });
+
+  // 窄屏等比缩放；clean（导出）模式不缩放，保证 742×1920 精确输出
+  function fit(){
+    if(document.body.classList.contains('clean')) return;
+    var el = document.getElementById('invite');
+    var s = Math.min(1, (window.innerWidth - 32) / 742);
+    el.style.transform = 'scale(' + s + ')';
+    document.querySelector('.stage').style.height = (1920 * s) + 'px';
+    document.querySelector('.stage').style.width = (742 * s) + 'px';
+  }
+  window.addEventListener('resize', fit);
+  fit();
+})();
+</script>
+</body>
+</html>
